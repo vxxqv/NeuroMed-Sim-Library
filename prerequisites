@@ -1,0 +1,5 @@
+Please make sure you install openai, numpy and matplotlib before running the code
+
+Download them by running:
+
+pip install numpy matplotlib openai
