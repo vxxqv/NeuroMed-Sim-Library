@@ -33,18 +33,15 @@ amt_plasma = np.zeros(num_points)
 current_gut = 0.0
 current_plasma = 0.0
 
-# Calculate exact integer steps for robust timing
 steps_per_day = int(24 / SIM_STEP)
 d2_step_delay = int(SECOND_DOSE_DELAY / SIM_STEP)
 
 for i, t in enumerate(time_steps):
     step_in_day = i % steps_per_day
     
-    # Dose 1 (Morning) - Triggers exactly at step 0 of the day
     if step_in_day == 0 and t < (NUM_DAYS * 24 - 1):
         current_gut += DOSE_MG * BIOAVAILABILITY * 1000 
 
-    # Dose 2 (Afternoon) - Triggers exactly 4 hours (40 steps) later
     if step_in_day == d2_step_delay and t < (NUM_DAYS * 24 - 1):
         current_gut += DOSE_MG * BIOAVAILABILITY * 1000
 
@@ -76,7 +73,6 @@ axs[0].axhspan(THERAPEUTIC_MIN, THERAPEUTIC_MAX, color='green', alpha=0.15, labe
 axs[0].axhline(THERAPEUTIC_MIN, color='green', linestyle='--', alpha=0.7)
 axs[0].axhline(THERAPEUTIC_MAX, color='red', linestyle='--', alpha=0.7)
 
-# Mark out the dosing indicators cleanly on the first 2 days
 for day in range(2):
     axs[0].axvline(day * 24, color='darkgreen', linestyle=':', alpha=0.7, label='Dose 1 (Morning)' if day == 0 else "")
     axs[0].axvline(day * 24 + SECOND_DOSE_DELAY, color='orange', linestyle=':', alpha=0.7, label='Dose 2 (Afternoon)' if day == 0 else "")
