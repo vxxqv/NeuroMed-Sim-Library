@@ -123,6 +123,6 @@ try:
     print("\n### AI Clinical Interpretation ###\n")
     print(response.choices[0].message.content)
 except Exception as e:
-    print(f\nAPI Error: {e}")
+    print(f"\nAPI Error: {e}")
 
 plt.show()
