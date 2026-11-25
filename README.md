@@ -1,5 +1,7 @@
 # NeuroMed-Sim-Library
 
+[Project overview](https://vxxqv.github.io/#neuromed-sim-library)
+
 **NeuroMed-Sim-Library** is a Python-based computational simulation library for modelling neurological medication behaviour through pharmacokinetic-style simulations, generated Matplotlib graphs, and optional AI-written explanations.
 
 The project is organised by medication class, then by compound or formulation, then by the specific simulation case. Each simulation is designed to turn pharmacological parameters such as half-life, bioavailability, absorption rate, molecular weight, free fraction, and binding affinity into a visual time-based model.
