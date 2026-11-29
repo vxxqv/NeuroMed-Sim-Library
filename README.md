@@ -12,7 +12,9 @@ This repository is not intended to be medical advice, a treatment guide, or a do
 
 Generate a PNG of a fictional marker decaying in one compartment. The fraction remaining halves every four arbitrary ticks. The example uses fixed inputs and runs without a display, an API key, or a connection after installing its dependencies.
 
-From the repository root, use CPython 3.14 on x86-64 Linux or Windows and install the versions in [requirements-example.txt](requirements-example.txt).
+Extract the v0.1.0 source ZIP and run the commands from its root. The release includes a preview PNG and `SHA256SUMS.txt` for checking downloaded files. The tested setup uses CPython 3.14 on x86-64 Linux and Windows with [requirements-example.txt](requirements-example.txt). [NeuroMed-Sim-Library v0.1.0](https://github.com/vxxqv/NeuroMed-Sim-Library/releases/tag/v0.1.0)
+
+### Linux
 
 ```sh
 python3.14 -m venv .venv
@@ -20,13 +22,33 @@ python3.14 -m venv .venv
 .venv/bin/python examples/marker_decay.py --output marker-decay.png
 ```
 
+### Windows PowerShell
+
 ```powershell
 py -3.14 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements-example.txt
 .\.venv\Scripts\python.exe examples/marker_decay.py --output marker-decay.png
 ```
 
-Open `marker-decay.png` to view the curve. To verify the example, run `python -B -m unittest discover -s tests -v` using the virtual environment. The checks compare the fictional curve with its numerical checkpoints, verify PNG export, and compile the bundled medication case scripts for syntax only.
+Open `marker-decay.png` to view the fictional curve. The output is an 864 × 528 PNG. Choose a fresh filename to keep any earlier render.
+
+### Verify the fictional example
+
+Use the same virtual environment to check installed dependencies, numerical checkpoints, and headless PNG output.
+
+```sh
+.venv/bin/python -m pip check
+.venv/bin/python -B -m unittest discover -s tests -k fictional
+.venv/bin/python -B -m unittest discover -s tests -k without_a_display
+```
+
+```powershell
+.\.venv\Scripts\python.exe -m pip check
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -k fictional
+.\.venv\Scripts\python.exe -B -m unittest discover -s tests -k without_a_display
+```
+
+The release checks passed on Ubuntu and Windows. [Recorded release checks](https://github.com/vxxqv/NeuroMed-Sim-Library/actions/runs/46306817699)
 
 ---
 
@@ -311,6 +333,8 @@ If you are currently thinking about or are taking one of these medications pleas
 ## License
 
 This project is licensed under the **MIT License**.
+
+See the [security policy](SECURITY.md) for private reporting instructions.
 
 ---
 
