@@ -334,6 +334,8 @@ If you are currently thinking about or are taking one of these medications pleas
 
 This project is licensed under the **MIT License**.
 
+See the [security policy](SECURITY.md) for private reporting instructions.
+
 ---
 
 ## Author
