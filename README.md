@@ -8,6 +8,26 @@ The project is organised by medication class, then by compound or formulation, t
 
 This repository is not intended to be medical advice, a treatment guide, or a dosing tool. It is an educational computational biology and neuroscience project focused on simulation, graphing, and model interpretation.
 
+## Offline quickstart
+
+Generate a PNG of a fictional marker decaying in one compartment. The fraction remaining halves every four arbitrary ticks. The example uses fixed inputs and runs without a display, an API key, or a connection after installing its dependencies.
+
+From the repository root, use CPython 3.14 on x86-64 Linux or Windows and install the versions in [requirements-example.txt](requirements-example.txt).
+
+```sh
+python3.14 -m venv .venv
+.venv/bin/python -m pip install --only-binary=:all: -r requirements-example.txt
+.venv/bin/python examples/marker_decay.py --output marker-decay.png
+```
+
+```powershell
+py -3.14 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --only-binary=:all: -r requirements-example.txt
+.\.venv\Scripts\python.exe examples/marker_decay.py --output marker-decay.png
+```
+
+Open `marker-decay.png` to view the curve. To verify the example, run `python -B -m unittest discover -s tests -v` using the virtual environment. The checks compare the fictional curve with its numerical checkpoints, verify PNG export, and compile the bundled medication case scripts for syntax only.
+
 ---
 
 ## Repository Structure
