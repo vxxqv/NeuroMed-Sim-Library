@@ -1,0 +1,4 @@
+# Offline figure example and PNG smoke test.
+matplotlib==3.11.2
+numpy==2.5.5
+pillow==13.0.0
